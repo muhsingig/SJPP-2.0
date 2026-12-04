@@ -97,45 +97,6 @@ a {
   min-height: var(--vvh, 100svh);
 }
 
-/* ================================================================ preloader */
-
-.loading-screen {
-  position: fixed;
-  inset: 0;
-  background: var(--soil);
-  z-index: 9999;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: clamp(2rem, 5vw, 4rem);
-  transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.2s;
-  pointer-events: all;
-}
-
-.loading-screen.is-hidden {
-  opacity: 0;
-  visibility: hidden;
-}
-
-.loading-counter {
-  font-family: var(--font-display);
-  font-size: clamp(80px, 20vw, 240px);
-  font-weight: 500;
-  line-height: 0.9;
-  color: var(--cream);
-  letter-spacing: -0.04em;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: loading-counter-entry 0.8s ease forwards;
-}
-
-@keyframes loading-counter-entry {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 /* ====================================================================== nav */
 
 .site-nav {
@@ -429,43 +390,27 @@ a {
   background: var(--soil);
 }
 
-#hero-canvas {
+/*
+ * The portrait stands on the hero's own brown at the right, flush to the edge:
+ * the photograph cut her off at its right and bottom, so those cuts sit on the
+ * screen's edges. Run a little past the foot to bring her closer. The width cap
+ * keeps her clear of the headline on narrower screens.
+ */
+.hero-portrait {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.hero-static-fallback {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.hero-overlay {
-  position: absolute;
-  inset: 0;
+  right: 0;
+  bottom: -12%;
   z-index: 1;
+  height: min(100%, 66vw);
+  width: auto;
+  display: block;
   pointer-events: none;
-  /*
-   * The photographs carry their own dark left column, so this only has to
-   * deepen it a little rather than manufacture it. Same left-to-right shape as
-   * the reference, at a fraction of the strength.
-   */
-  background: linear-gradient(
-    to right,
-    rgba(74, 46, 39, 0.5),
-    rgba(74, 46, 39, 0.18) 34%,
-    transparent 56%
-  );
 }
 
 .hero-headlines {
   position: absolute;
-  top: clamp(6rem, 18vh, 10rem);
+  top: 50%;
+  transform: translateY(-50%);
   left: clamp(2rem, 5vw, 4rem);
   z-index: 2;
   pointer-events: none;

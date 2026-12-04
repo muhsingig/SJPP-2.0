@@ -17,7 +17,7 @@
       property="og:description"
       content="Connecting strategy, social media, personal branding, and long-form storytelling to build stronger brands."
     />
-    <meta property="og:image" content="/back.jpg" />
+    <meta property="og:image" content="/og-image.jpg" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,8 +29,7 @@
     />
 
     <!-- crossorigin matches three.js TextureLoader, which requests anonymously -->
-    <link rel="preload" as="image" href="/hero-base.jpg" crossorigin="anonymous" />
-    <link rel="preload" as="image" href="/back.jpg" crossorigin="anonymous" />
+    <link rel="preload" as="image" href="/sanika-hero.webp" fetchpriority="high" />
   </head>
 
   <body>
@@ -88,13 +87,16 @@
     <main class="snap-stack is-js-snapping">
       <!-- ================================================================= hero -->
       <section id="hero" class="hero snap-section">
-        <canvas id="hero-canvas"></canvas>
-        <div class="hero-overlay" aria-hidden="true"></div>
-
-        <div id="loading" class="loading-screen">
-          <div class="loading-counter">0%</div>
-        </div>
-
+        <!-- Her alone, background removed, standing on the page's own brown. -->
+        <img
+          class="hero-portrait"
+          src="/sanika-hero.webp"
+          alt="Sanika Joshi"
+          width="752"
+          height="1132"
+          fetchpriority="high"
+          decoding="async"
+        />
 
         <div class="hero-headlines">
           <!-- One sentence that wraps on its measure, so it holds at every width. -->
@@ -198,107 +200,109 @@
 
       <!-- ================================================================= work -->
       <section id="work" class="work-section" data-nav-tone="dark">
-        <div class="work-journal-lines" aria-hidden="true"></div>
         <h2 class="work-title">Selected work</h2>
+        <p class="work-intro">Five brands, five kinds of work. Open one to see the work itself.</p>
 
-        <div class="work-grid">
-          <div class="work-col work-col-left">
-            <article class="work-card work-reveal" data-reveal="left">
-              <a class="work-card-media" href="https://www.instagram.com/pluro_ivf/" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true">
-                <img src="/case-study-1.jpg" alt="The Pluro Fertility Instagram account beside a list of the ten cities its clinics serve" width="900" height="1125" loading="lazy" decoding="async" />
-                <span class="work-card-hover">
-                  <img src="/case-study-1-hover.jpg" alt="" class="work-card-hover-image" width="900" height="1125" loading="lazy" decoding="async" />
-                </span>
-                <span class="work-card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              </a>
-              <div class="work-card-caption">
-                <p class="work-card-tag">Django · Healthcare</p>
-                <h3 class="work-card-title"><a href="https://www.instagram.com/pluro_ivf/" target="_blank" rel="noreferrer">Building the Digital Engine Behind a Healthcare Network</a></h3>
-                <p class="work-card-sub">Bringing together content, social, search and paid marketing to build a consistent digital presence across a growing pan‑India healthcare network.</p>
-              </div>
-            </article>
+        <!--
+          One card per brand. Each opens the work-story panel at the foot of the
+          page: data-images are the two samples (under public/), and the card's
+          template holds the write-up shown beside them.
+        -->
+        <ul class="work-brands" data-simple-reveal>
+          <li>
+            <button class="work-brand" type="button" aria-haspopup="dialog"
+                    data-images="case-study-1,case-study-1-hover"
+                    data-alt="The Pluro Fertility Instagram account beside a list of the ten cities its clinics serve">
+              <span class="work-brand-logo"><img src="/logo-django.png" alt="Django" style="height: 30px" /></span>
+              <span class="work-brand-title">Building the Digital Engine Behind a Healthcare Network</span>
+              <span class="work-brand-foot"><span>Healthcare marketing</span><span class="work-brand-open">View work <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            </button>
+            <template>
+              <p class="work-story-tag">Django · Healthcare</p>
+              <h3 class="work-story-title">Building the Digital Engine Behind a Healthcare Network</h3>
+              <p>Bringing together content, social, search and paid marketing to build a consistent digital presence across a growing pan‑India healthcare network.</p>
+              <a class="work-story-link" href="https://www.instagram.com/pluro_ivf/" target="_blank" rel="noreferrer">View on Instagram ↗</a>
+            </template>
+          </li>
 
-            <article class="work-card work-reveal" data-reveal="left">
-              <a class="work-card-media" href="https://www.instagram.com/amaha.health/" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true">
-                <img src="/case-study-2.jpg" alt="The Amaha Instagram feed" width="900" height="1125" loading="lazy" decoding="async" />
-                <span class="work-card-hover">
-                  <img src="/case-study-2-hover.jpg" alt="" class="work-card-hover-image" width="900" height="1125" loading="lazy" decoding="async" />
-                </span>
-                <span class="work-card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              </a>
-              <div class="work-card-caption">
-                <p class="work-card-tag">Amaha · Mental health</p>
-                <h3 class="work-card-title"><a href="https://www.instagram.com/amaha.health/" target="_blank" rel="noreferrer">Amplifying Mental Health Conversations</a></h3>
-                <p class="work-card-sub">Developing content strategies and driving social and PR outreach for mental health initiatives, including MH360 in collaboration with The Red Door India.</p>
-              </div>
-            </article>
+          <li>
+            <button class="work-brand" type="button" aria-haspopup="dialog"
+                    data-images="case-study-2,case-study-2-hover"
+                    data-alt="The Amaha Instagram feed">
+              <span class="work-brand-logo"><img src="/logo-amaha.svg" alt="Amaha" style="height: 38px" /></span>
+              <span class="work-brand-title">Amplifying Mental Health Conversations</span>
+              <span class="work-brand-foot"><span>Mental health</span><span class="work-brand-open">View work <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            </button>
+            <template>
+              <p class="work-story-tag">Amaha · Mental health</p>
+              <h3 class="work-story-title">Amplifying Mental Health Conversations</h3>
+              <p>Developing content strategies and driving social and PR outreach for mental health initiatives, including MH360 in collaboration with The Red Door India.</p>
+              <a class="work-story-link" href="https://www.instagram.com/amaha.health/" target="_blank" rel="noreferrer">View on Instagram ↗</a>
+            </template>
+          </li>
 
-            <article class="work-card work-reveal" data-reveal="left">
-              <a class="work-card-media" href="https://www.instagram.com/p/CNxGabwBlWC/" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true">
-                <img src="/case-study-5.jpg" alt="Portrait from a Humans of Bombay story" width="900" height="1125" loading="lazy" decoding="async" />
-                <span class="work-card-hover">
-                  <img src="/case-study-5-hover.jpg" alt="" class="work-card-hover-image" width="900" height="1125" loading="lazy" decoding="async" />
-                </span>
-                <span class="work-card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              </a>
-              <div class="work-card-caption">
-                <p class="work-card-tag">Humans of Bombay · Editorial</p>
-                <h3 class="work-card-title"><a href="https://www.instagram.com/p/CNxGabwBlWC/" target="_blank" rel="noreferrer">Documenting Real Stories Through Real Conversations</a></h3>
-                <p class="work-card-sub">An early‑career foray into editorial storytelling, from interviewing and transcribing conversations to contributing to stories that brought personal experiences to the forefront.</p>
-              </div>
-            </article>
-          </div>
+          <li>
+            <button class="work-brand" type="button" aria-haspopup="dialog"
+                    data-images="case-study-4,case-study-4-hover"
+                    data-alt="Ghostwritten LinkedIn posts and newsletters">
+              <span class="work-brand-logo"><img src="/logo-myntmore.png" alt="Myntmore" style="height: 64px" /></span>
+              <span class="work-brand-title">Ghostwriting Founder Voices at Myntmore</span>
+              <span class="work-brand-foot"><span>LinkedIn ghostwriting</span><span class="work-brand-open">View work <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            </button>
+            <template>
+              <p class="work-story-tag">Myntmore · Ghostwriting</p>
+              <h3 class="work-story-title">Ghostwriting Founder Voices at Myntmore</h3>
+              <p>Writing LinkedIn newsletters and posts in the voices of founders across recruitment, machine tools and infrastructure, including a sample newsletter that helped win a new client.</p>
+              <p class="work-story-sub">Read the pieces</p>
+              <ul class="work-story-list">
+                <li><span>Vinu Nair</span> <a href="https://www.linkedin.com/pulse/why-i-set-up-office-5-desks-zero-clients-vinu-nair-5w16c" target="_blank" rel="noreferrer">Why I Set Up an Office With 5 Desks and Zero Clients</a></li>
+                <li><span>Vinu Nair</span> <a href="https://www.linkedin.com/pulse/how-going-vegan-changed-way-i-build-teams-vinu-nair-ctclc" target="_blank" rel="noreferrer">How Going Vegan Changed the Way I Build Teams</a></li>
+                <li><span>Rafik Musani</span> <a href="https://www.linkedin.com/pulse/from-streets-pune-indias-first-machine-mall-rafik-musani-56epf" target="_blank" rel="noreferrer">From the Streets of Pune to India’s First Machine Mall</a></li>
+                <li><span>Arpit Aggarwal</span> <span class="work-story-posts"><a href="https://www.linkedin.com/posts/arpit-aggarwal-262968146_madhavudyog-steeltowers-transmissionlineprojects-activity-7348694182376460289-jmUb" target="_blank" rel="noreferrer">Post 1</a> <a href="https://www.linkedin.com/posts/arpit-aggarwal-262968146_madhavudyog-towerexports-hscodecompliance-activity-7351544561564856320-As1k" target="_blank" rel="noreferrer">Post 2</a> <a href="https://www.linkedin.com/posts/arpit-aggarwal-262968146_madhavudyog-towerexports-transmissionlines-activity-7355934503527206912-PDNS" target="_blank" rel="noreferrer">Post 3</a> <a href="https://www.linkedin.com/posts/arpit-aggarwal-262968146_towerexports-transmissioninfra-epcprojects-activity-7360955118642475011-o2kL" target="_blank" rel="noreferrer">Post 4</a></span></li>
+              </ul>
+              <a class="work-story-link" href="https://drive.google.com/drive/folders/1-XBLct0rrQobjdCZJGHIgy1qbCicd8_2" target="_blank" rel="noreferrer">Open the samples ↗</a>
+            </template>
+          </li>
 
-          <div class="work-col work-col-right">
-            <article class="work-card work-reveal" data-reveal="right">
-              <a class="work-card-media" href="https://drive.google.com/drive/folders/1-XBLct0rrQobjdCZJGHIgy1qbCicd8_2" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true">
-                <img src="/case-study-4.jpg" alt="Ghostwritten LinkedIn posts and newsletters" width="900" height="1125" loading="lazy" decoding="async" />
-                <span class="work-card-hover">
-                  <img src="/case-study-4-hover.jpg" alt="" class="work-card-hover-image" width="900" height="1125" loading="lazy" decoding="async" />
-                </span>
-                <span class="work-card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              </a>
-              <div class="work-card-caption">
-                <p class="work-card-tag">Myntmore · Ghostwriting</p>
-                <h3 class="work-card-title"><a href="https://drive.google.com/drive/folders/1-XBLct0rrQobjdCZJGHIgy1qbCicd8_2" target="_blank" rel="noreferrer">Ghostwriting Founder Voices at Myntmore</a></h3>
-                <p class="work-card-sub">Writing LinkedIn newsletters and posts in the voices of founders across recruitment, machine tools and infrastructure, including a sample newsletter that helped win a new client.</p>
-                <details class="work-card-more">
-                  <summary>Read the pieces</summary>
-                  <ul>
-                    <li><span class="work-card-who">Vinu Nair</span> <a href="https://www.linkedin.com/pulse/why-i-set-up-office-5-desks-zero-clients-vinu-nair-5w16c" target="_blank" rel="noreferrer">Why I Set Up an Office With 5 Desks and Zero Clients</a></li>
-                    <li><span class="work-card-who">Vinu Nair</span> <a href="https://www.linkedin.com/pulse/how-going-vegan-changed-way-i-build-teams-vinu-nair-ctclc" target="_blank" rel="noreferrer">How Going Vegan Changed the Way I Build Teams</a></li>
-                    <li><span class="work-card-who">Rafik Musani</span> <a href="https://www.linkedin.com/pulse/from-streets-pune-indias-first-machine-mall-rafik-musani-56epf" target="_blank" rel="noreferrer">From the Streets of Pune to India’s First Machine Mall</a></li>
-                    <li><span class="work-card-who">Arpit Aggarwal</span> <a href="https://www.linkedin.com/posts/arpit-aggarwal-262968146_madhavudyog-steeltowers-transmissionlineprojects-activity-7348694182376460289-jmUb" target="_blank" rel="noreferrer">Post 1</a> <a href="https://www.linkedin.com/posts/arpit-aggarwal-262968146_madhavudyog-towerexports-hscodecompliance-activity-7351544561564856320-As1k" target="_blank" rel="noreferrer">Post 2</a> <a href="https://www.linkedin.com/posts/arpit-aggarwal-262968146_madhavudyog-towerexports-transmissionlines-activity-7355934503527206912-PDNS" target="_blank" rel="noreferrer">Post 3</a> <a href="https://www.linkedin.com/posts/arpit-aggarwal-262968146_towerexports-transmissioninfra-epcprojects-activity-7360955118642475011-o2kL" target="_blank" rel="noreferrer">Post 4</a></li>
-                  </ul>
-                </details>
-              </div>
-            </article>
+          <li>
+            <button class="work-brand" type="button" aria-haspopup="dialog"
+                    data-images="case-study-6,case-study-6-hover"
+                    data-alt="Four Kahani Tree events: a storytelling session, a postcard workshop, a reading nook and a book fair">
+              <span class="work-brand-logo"><img src="/logo-kahani-tree.png" alt="The Kahani Tree" style="height: 40px" /></span>
+              <span class="work-brand-title">Curating Literary Experiences at Kahani Tree</span>
+              <span class="work-brand-foot"><span>Literary events</span><span class="work-brand-open">View work <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            </button>
+            <template>
+              <p class="work-story-tag">Kahani Tree · Events</p>
+              <h3 class="work-story-title">Curating Literary Experiences at Kahani Tree</h3>
+              <p>Curating book fairs, author and illustrator events, and in‑store experiences that brought books, creators, and readers together.</p>
+              <p class="work-story-sub">Watch the events</p>
+              <ul class="work-story-list">
+                <li><span>Author event</span> <a href="https://www.instagram.com/reel/DF46lflSU_2/" target="_blank" rel="noreferrer">Nikyle the Curious Crocodile</a></li>
+                <li><span>Illustrator event</span> <a href="https://www.instagram.com/reel/DGc5BGKIQmV/" target="_blank" rel="noreferrer">A postcard workshop with Tanvi Bhat</a></li>
+                <li><span>Godrej Design Lab</span> <a href="https://www.instagram.com/reel/DD04LMLyC25/" target="_blank" rel="noreferrer">The Book Nook at Conscious Collective</a></li>
+                <li><span>Museum of Solutions</span> <a href="https://www.instagram.com/reel/C32PsXiyQQK/" target="_blank" rel="noreferrer">Peek‑a‑Book Children’s Lit Fest</a></li>
+              </ul>
+              <a class="work-story-link" href="https://drive.google.com/drive/folders/17eJDfo3xCnNZECDpygy_k6w8X_TyItC1" target="_blank" rel="noreferrer">Open the photographs ↗</a>
+            </template>
+          </li>
 
-            <article class="work-card work-reveal" data-reveal="right">
-              <a class="work-card-media" href="https://drive.google.com/drive/folders/17eJDfo3xCnNZECDpygy_k6w8X_TyItC1" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true">
-                <img src="/case-study-6.jpg" alt="Four Kahani Tree events: a storytelling session, a postcard workshop, a reading nook and a book fair" width="900" height="1125" loading="lazy" decoding="async" />
-                <span class="work-card-hover">
-                  <img src="/case-study-6-hover.jpg" alt="" class="work-card-hover-image" width="900" height="1125" loading="lazy" decoding="async" />
-                </span>
-                <span class="work-card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              </a>
-              <div class="work-card-caption">
-                <p class="work-card-tag">Kahani Tree · Events</p>
-                <h3 class="work-card-title"><a href="https://drive.google.com/drive/folders/17eJDfo3xCnNZECDpygy_k6w8X_TyItC1" target="_blank" rel="noreferrer">Curating Literary Experiences at Kahani Tree</a></h3>
-                <p class="work-card-sub">Curating book fairs, author and illustrator events, and in‑store experiences that brought books, creators, and readers together.</p>
-                <details class="work-card-more">
-                  <summary>Watch the events</summary>
-                  <ul>
-                    <li><span class="work-card-who">Author event</span> <a href="https://www.instagram.com/reel/DF46lflSU_2/" target="_blank" rel="noreferrer">Nikyle the Curious Crocodile</a></li>
-                    <li><span class="work-card-who">Illustrator event</span> <a href="https://www.instagram.com/reel/DGc5BGKIQmV/" target="_blank" rel="noreferrer">A postcard workshop with Tanvi Bhat</a></li>
-                    <li><span class="work-card-who">Godrej Design Lab</span> <a href="https://www.instagram.com/reel/DD04LMLyC25/" target="_blank" rel="noreferrer">The Book Nook at Conscious Collective</a></li>
-                    <li><span class="work-card-who">Museum of Solutions</span> <a href="https://www.instagram.com/reel/C32PsXiyQQK/" target="_blank" rel="noreferrer">Peek‑a‑Book Children’s Lit Fest</a></li>
-                  </ul>
-                </details>
-              </div>
-            </article>
-          </div>
-        </div>
+          <li>
+            <button class="work-brand" type="button" aria-haspopup="dialog"
+                    data-images="case-study-5,case-study-5-hover"
+                    data-alt="Portrait from a Humans of Bombay story">
+              <span class="work-brand-logo"><img src="/logo-hob.png" alt="Humans of Bombay" style="height: 40px" /></span>
+              <span class="work-brand-title">Documenting Real Stories Through Real Conversations</span>
+              <span class="work-brand-foot"><span>Editorial</span><span class="work-brand-open">View work <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+            </button>
+            <template>
+              <p class="work-story-tag">Humans of Bombay · Editorial</p>
+              <h3 class="work-story-title">Documenting Real Stories Through Real Conversations</h3>
+              <p>An early‑career foray into editorial storytelling, from interviewing and transcribing conversations to contributing to stories that brought personal experiences to the forefront.</p>
+              <a class="work-story-link" href="https://www.instagram.com/p/CNxGabwBlWC/" target="_blank" rel="noreferrer">Read the story ↗</a>
+            </template>
+          </li>
+        </ul>
       </section>
 
       <!-- =============================================================== skills -->
@@ -1093,6 +1097,18 @@ Brighton was a wonderful day out, but the Seven Sisters gave me something much m
           </div>
         </div>
       </section>
+
+    <!-- Opened by initWork when a brand card is clicked. -->
+    <dialog class="work-story" id="work-story">
+      <button class="work-story-close" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="work-story-gallery"></div>
+      <div class="work-story-text"></div>
+    </dialog>
 
     <!-- Opened by initTravel when a boarding pass is clicked. -->
     <dialog class="travel-story" id="travel-story">

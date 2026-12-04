@@ -19,283 +19,311 @@
   margin-bottom: clamp(2.5rem, 6vw, 5rem);
 }
 
-.work-journal-lines {
-  position: absolute;
-  top: calc(var(--work-lines-top, 0px) - 16px);
-  left: var(--work-lines-left, 0);
-  width: var(--work-lines-width, 100%);
-  height: var(--work-lines-height, 240px);
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1px;
-  column-gap: var(--work-lines-gap, 12px);
-  padding-right: var(--work-lines-gap, 12px);
-  pointer-events: none;
-  z-index: 0;
+.work-intro {
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.55;
+  max-width: 44ch;
+  margin: calc(-1 * clamp(1rem, 3vw, 2.5rem)) 0 clamp(2.5rem, 5vw, 4rem);
 }
 
-.work-journal-lines span {
-  width: 1px;
+/*
+ * One card per brand, all built to the same template: the brand's own mark, what
+ * the work was, and the field. Three on the first row, the last two sharing the
+ * second, so the row ends level instead of leaving a gap.
+ */
+.work-brands {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.4vw, 1.25rem);
+}
+
+.work-brands > li {
+  grid-column: span 2;
+}
+
+.work-brands > li:nth-child(n + 4) {
+  grid-column: span 3;
+}
+
+.work-brand {
+  width: 100%;
   height: 100%;
-  background: linear-gradient(
-    to bottom,
-    rgba(74, 46, 39, 0),
-    rgba(74, 46, 39, 0.15) 35%,
-    rgba(74, 46, 39, 0.22) 55%,
-    rgba(74, 46, 39, 0)
-  );
-}
-
-.work-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: start;
-  position: relative;
-  z-index: 1;
-}
-
-.work-col {
+  min-height: clamp(260px, 22vw, 320px);
   display: flex;
   flex-direction: column;
-  gap: clamp(2rem, 5vw, 4rem);
-}
-
-.work-col-left {
-  margin-top: clamp(-5.5rem, -5.5vw, -3.25rem);
-}
-
-/*
- * A starting stagger only. initWorkStagger measures both columns and sets the
- * exact drop, since captions of different lengths make any fixed fraction of a
- * card width wrong at one end or the other.
- */
-.work-col-right {
-  margin-top: clamp(8rem, 18vw, 18rem);
-}
-
-.work-col .work-card:first-child {
-  z-index: 5;
-}
-
-/*
- * Image on top, caption underneath. The headings run to seven words and the
- * subheadings are full sentences, which cannot sit over the artwork; as real
- * text they also stay readable at any size, where copy baked into a JPEG
- * shrank with the tile.
- */
-.work-card {
-  position: relative;
-  width: 100%;
-}
-
-.work-card-media {
-  position: relative;
-  display: block;
-  overflow: hidden;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.5rem, 2.4vw, 2.25rem);
+  border: 0;
   border-radius: var(--ui-radius);
+  background: #ede5b4;
+  color: var(--soil);
+  font-family: var(--font-display);
+  text-align: left;
   cursor: pointer;
-  box-shadow:
-    0 0 0 1px rgba(74, 46, 39, 0.08),
-    0 18px 40px -24px rgba(74, 46, 39, 0.45);
+  transition: background-color 0.25s ease;
 }
 
-.work-card-media img {
-  display: block;
-  width: 100%;
-  height: auto;
+.work-brand:hover,
+.work-brand:focus-visible {
+  background: #e6db9c;
 }
 
-/* The second image rises over the first on hover, and on touch as it scrolls in. */
-.work-card-hover {
-  position: absolute;
-  inset: 0;
-  transform: translateY(100%);
-  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
-  will-change: transform;
+.work-brand:focus-visible {
+  outline: 2px solid var(--soil);
+  outline-offset: 3px;
 }
 
-.work-card-hover-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+/* A fixed box, so every title starts at the same height whatever the mark. */
+.work-brand-logo {
+  height: 64px;
+  display: flex;
+  align-items: center;
 }
 
-.work-card:hover .work-card-hover,
-.work-card:focus-within .work-card-hover,
-.work-card.is-touch-reveal .work-card-hover {
-  transform: translateY(0);
+.work-brand-logo img {
+  width: auto;
+  max-width: 70%;
+  object-fit: contain;
+  object-position: left center;
 }
 
-/* A paper chip, so the arrow reads on any artwork without per-card colours. */
-.work-card-arrow {
-  position: absolute;
-  right: 18px;
-  bottom: 18px;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: var(--cream);
-  color: var(--soil);
-  box-shadow: 0 8px 20px -10px rgba(74, 46, 39, 0.55);
-  opacity: 0;
-  transform: scale(0.8);
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-.work-card-arrow svg {
-  width: 20px;
-  height: 20px;
-}
-
-.work-card:hover .work-card-arrow,
-.work-card:focus-within .work-card-arrow,
-.work-card.is-touch-reveal .work-card-arrow {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* ------------------------------------------------------------- caption */
-
-.work-card-caption {
-  padding: 22px 2px 0;
-}
-
-.work-card-tag {
-  margin-bottom: 10px;
-  font-size: 13px;
+.work-brand-title {
+  font-size: clamp(22px, 1.9vw, 30px);
   font-weight: 500;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--soil);
-}
-
-.work-card-title {
-  margin-bottom: 10px;
-  font-size: clamp(22px, 1.9vw, 29px);
-  font-weight: 500;
-  line-height: 1.18;
   letter-spacing: -0.01em;
-  color: var(--soil);
-  text-wrap: balance;
+  line-height: 1.15;
+  max-width: 20ch;
 }
 
-/* The underline draws in on hover, which says "this opens" without a button. */
-.work-card-title a {
-  color: inherit;
-  text-decoration: none;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-  transition: background-size 0.35s ease;
+.work-brand-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 15px;
+  font-weight: 500;
 }
 
-.work-card:hover .work-card-title a,
-.work-card-title a:focus-visible {
-  background-size: 100% 1px;
+.work-brand-foot > span:first-child {
+  opacity: 0.7;
 }
 
-.work-card-sub {
-  max-width: 48ch;
-  font-size: clamp(15px, 1.1vw, 17px);
-  /* regular, not light: slate on stone is 3.9:1, and hairline strokes wash it out */
-  font-weight: 400;
-  line-height: 1.55;
-  color: rgba(74, 46, 39, 0.84);
-}
-
-/* Links to the individual pieces, folded away so every caption stays compact. */
-.work-card-more {
-  margin-top: 14px;
-}
-
-.work-card-more summary {
+.work-brand-open {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--soil);
-  cursor: pointer;
-  list-style: none;
+  gap: 0.4em;
+  white-space: nowrap;
 }
 
-.work-card-more summary::-webkit-details-marker {
-  display: none;
-}
-
-.work-card-more summary::after {
-  content: '+';
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 1px solid rgba(74, 46, 39, 0.3);
-  font-size: 15px;
-  line-height: 1;
+.work-brand-open svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
   transition: transform 0.25s ease;
 }
 
-.work-card-more[open] summary::after {
-  transform: rotate(45deg);
+.work-brand:hover .work-brand-open svg {
+  transform: translate(2px, -2px);
 }
 
-.work-card-more ul {
-  margin: 4px 0 0;
+/* ------------------------------------------------- the work, opened up */
+
+/* Same shape as the travel passes' panel: samples on the left, words on the right. */
+.work-story {
+  width: min(960px, 92vw);
+  max-height: 88vh;
   padding: 0;
-  list-style: none;
-  border-top: 1px solid rgba(74, 46, 39, 0.12);
+  border: 0;
+  border-radius: 14px;
+  background: var(--cream);
+  color: var(--soil);
+  font-family: var(--font-display);
+  overflow: hidden;
 }
 
-.work-card-more li {
-  padding: 6px 0;
-  border-bottom: 1px solid rgba(74, 46, 39, 0.12);
+.work-story::backdrop {
+  background: rgba(74, 46, 39, 0.72);
+  backdrop-filter: blur(3px);
+}
+
+.work-story[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  height: min(80vh, 700px);
+}
+
+.work-story-gallery {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--soil);
+  scrollbar-width: thin;
+}
+
+.work-story-gallery img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+}
+
+.work-story-text {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(3.75rem, 5vw, 4.5rem) clamp(1.5rem, 3vw, 2.5rem) clamp(1.75rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.work-story-logo {
+  width: auto;
+  max-width: 60%;
+  align-self: flex-start;
+  object-fit: contain;
+  object-position: left center;
+  margin-bottom: 0.5rem;
+}
+
+.work-story-tag {
+  font-size: 15px;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.work-story-title {
+  font-size: clamp(24px, 2.2vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.work-story-sub {
+  margin-top: 0.5rem;
+  font-weight: 500;
+}
+
+.work-story-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
   font-size: 15px;
   line-height: 1.45;
 }
 
-.work-card-who {
-  display: block;
-  padding-top: 6px;
-  font-size: 12px;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: rgba(74, 46, 39, 0.84);
+.work-story-list li {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 0.75rem;
 }
 
-.work-card-more li a {
-  display: inline-block;
-  /* 44px tall: these are tapped on a phone as often as clicked. */
-  padding: 11px 0;
-  color: var(--soil);
-  text-decoration: underline;
-  text-decoration-color: rgba(74, 46, 39, 0.55);
+.work-story-list li > span:first-child {
+  opacity: 0.7;
+}
+
+.work-story-list a,
+.work-story-link {
+  color: inherit;
   text-underline-offset: 3px;
 }
 
-.work-card-more li a:hover {
+.work-story-posts a + a {
+  margin-left: 0.6em;
+}
+
+.work-story-link {
+  margin-top: 0.5rem;
+  align-self: flex-start;
+  font-weight: 500;
+  text-underline-offset: 4px;
+}
+
+.work-story-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cream);
   color: var(--soil);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
 }
 
-.work-card-more li a + a {
-  margin-left: 22px;
+.work-story-close svg {
+  width: 18px;
+  height: 18px;
 }
 
-.work-reveal[data-reveal='left'] {
-  transform: translateX(-40px);
+@media (max-width: 900px) {
+  .work-brands {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .work-brands > li,
+  .work-brands > li:nth-child(n + 4) {
+    grid-column: span 1;
+  }
+
+  /* an odd card out takes the whole row rather than leaving a hole beside it */
+  .work-brands > li:last-child {
+    grid-column: 1 / -1;
+  }
 }
 
-.work-reveal[data-reveal='right'] {
-  transform: translateX(40px);
-}
+@media (max-width: 600px) {
+  .work-brands {
+    grid-template-columns: 1fr;
+  }
 
-.work-reveal.is-inview {
-  opacity: 1;
-  transform: translateX(0);
+  .work-brand {
+    min-height: 220px;
+  }
+
+  /* One column on a phone: the samples swipe sideways above the write-up. */
+  .work-story[open] {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    height: 88vh;
+    overflow-y: auto;
+  }
+
+  .work-story-gallery {
+    overflow: visible;
+    overflow-x: auto;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    scroll-snap-type: x mandatory;
+  }
+
+  .work-story-gallery img {
+    scroll-snap-align: start;
+  }
+
+  .work-story-text {
+    overflow: visible;
+    padding-top: 1.75rem;
+  }
+
+  .work-story-list li {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
 }
 
 /* =================================================================== skills */
@@ -1848,36 +1876,6 @@ button.pass:focus-visible .pass-arrow {
   }
 }
 
-@media (max-width: 1100px) {
-  .work-grid {
-    grid-template-columns: 1fr;
-    gap: 0;
-    margin-top: 1rem;
-  }
-
-  .work-col-left,
-  .work-col-right {
-    margin-top: 0;
-  }
-
-  .work-col {
-    gap: clamp(2rem, 5vw, 4rem);
-  }
-
-  /*
-   * Cards are full-width in this single column, so the ±40px horizontal reveal
-   * slide pushed them past both edges and gave the section a wider scrollWidth
-   * than the viewport. Slide them up instead.
-   */
-  .work-reveal[data-reveal='left'],
-  .work-reveal[data-reveal='right'] {
-    transform: translateY(28px);
-  }
-
-  .work-col-right {
-    margin-top: clamp(2rem, 5vw, 4rem);
-  }
-}
 
 @media (max-width: 900px) {
   /* Let the next card peek in, so the swipe is discoverable without a hint. */
@@ -1953,26 +1951,6 @@ button.pass:focus-visible .pass-arrow {
     min-height: 44px;
   }
 
-  /*
-   * Cover-fit crops a 16:9 hero down to a narrow middle band on a phone, so the
-   * photograph's own dark left column is off-screen and the scrim has to run
-   * top-down instead, under the headline.
-   */
-  /*
-   * The reference's own strength: 0.70 at the top, 0.20 through the middle,
-   * clear by the foot. Measured over the actual crop, dropping from 0.78 costs
-   * the tagline 0.09 of contrast on its worst pixel and nothing on its mean,
-   * and it is the difference between a photograph and a dark smudge.
-   */
-  .hero-overlay {
-    background: linear-gradient(
-      to bottom,
-      rgba(74, 46, 39, 0.7),
-      rgba(74, 46, 39, 0.2) 50%,
-      rgba(74, 46, 39, 0) 100%
-    );
-  }
-
   /* Shorter hold on phones: 200vh is a long way to thumb through. */
   /*
    * Pull the scatter in on phones. The pieces are a much larger share of a
@@ -1991,8 +1969,15 @@ button.pass:focus-visible .pass-arrow {
 }
 
 @media (max-width: 700px) {
+  /* On a phone the words sit at the top and she stands beneath them. */
+  .hero-portrait {
+    bottom: 0;
+    height: 50%;
+  }
+
   .hero-headlines {
     top: clamp(4.6rem, 12vh, 6.5rem);
+    transform: none;
     left: 1rem;
     right: 1rem;
     padding-left: 1.5rem;
@@ -2114,17 +2099,15 @@ button.pass:focus-visible .pass-arrow {
 /* ------------------------------------------------------- reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
-  .work-reveal,
   [data-simple-reveal] {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
   }
 
-  .work-card-hover,
-  .work-card-arrow,
   .hero-swipe-arrow,
-  .loading-counter {
+  .work-brand,
+  .work-brand-open svg {
     transition: none;
     animation: none;
   }

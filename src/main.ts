@@ -1,7 +1,6 @@
 import './styles/base.css';
 import './styles/sections.css';
 
-import { initHero } from './hero';
 import { initNav, initNavToneObserver } from './sections/nav';
 import { initProfileLayout, initProfileScrollReveal, initSnapScroll } from './sections/snap';
 import { initWork } from './sections/work';
@@ -119,9 +118,6 @@ function boot() {
      */
     opacity: 0.5,
   });
-
-  // The hero owns the preloader, so it goes last and is never awaited.
-  void initHero();
 
   keepScrollTriggersInSync();
 }

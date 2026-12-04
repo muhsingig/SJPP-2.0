@@ -1,5 +1,4 @@
 import { clamp, prefersReducedMotion, wrapWords } from '../lib/utils';
-import { setHeroInView, setHeroPaused } from '../hero';
 
 const SNAP_DURATION = 2000;
 /** Reveal only starts once the snap is a fifth of the way in, then fills over the rest. */
@@ -158,7 +157,6 @@ export function animateSnapTo(target: number) {
   if (Math.abs(distance) < 1) return;
 
   snapAnimating = true;
-  setHeroPaused(true);
   const start = performance.now();
 
   const tick = (now: number) => {
@@ -175,8 +173,6 @@ export function animateSnapTo(target: number) {
       requestAnimationFrame(tick);
     } else {
       snapAnimating = false;
-      setHeroPaused(false);
-      setHeroInView(snapStack.scrollTop <= 10);
     }
   };
 
@@ -208,7 +204,6 @@ export function initSnapScroll() {
     'scroll',
     () => {
       if (!snapAnimating) updateRevealFromScroll();
-      setHeroInView(snapStack!.scrollTop < snapStack!.clientHeight);
       if (!hintHidden && swipeHint && snapStack!.scrollTop > 10) {
         hintHidden = true;
         swipeHint.classList.add('is-hidden');
