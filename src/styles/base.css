@@ -10,7 +10,7 @@
 
   --ui-radius: 4px;
   --font-display: 'General Sans', system-ui, sans-serif;
-  --font-logo: 'Archivo', 'General Sans', system-ui, sans-serif;
+  --font-logo: 'Fraunces', Georgia, 'Times New Roman', serif;
 }
 
 /* ==================================================================== reset */
@@ -115,16 +115,16 @@ a {
   font-weight: 600;
 }
 
-/* The name alone, on one broad line: Archivo at its widest. */
+/* The name alone, on one line: a soft serif, spaced out in capitals. */
 .site-title {
   display: flex;
   align-items: center;
   font-family: var(--font-logo);
-  font-stretch: 125%;
-  font-weight: 600;
-  font-size: 23px;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-size: 24px;
   line-height: 1;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.12em;
   color: var(--cream);
   white-space: nowrap;
 }
@@ -183,8 +183,9 @@ a {
      soil on cream and blue, so it never melts into the section behind it. */
   background: var(--cream);
   color: var(--galaxy);
-  padding: 0.6rem 1.05rem;
-  border-radius: 4px;
+  padding: 0.65rem 1.15rem;
+  /* a rounded pill rather than a square tab */
+  border-radius: 999px;
   line-height: 1;
 }
 
@@ -197,7 +198,7 @@ a {
   height: 3rem;
   padding: 0.5rem 0.6rem;
   border: 1px solid rgba(255, 249, 240, 0.85);
-  border-radius: 4px;
+  border-radius: 12px;
   background: transparent;
   color: var(--cream);
   cursor: pointer;
@@ -226,7 +227,7 @@ a {
 
 .site-nav.on-light .nav-hamburger {
   color: var(--galaxy);
-  border-color: var(--galaxy);
+  border-color: rgba(8, 31, 92, 0.35);
   background: rgba(8, 31, 92, 0.06);
 }
 

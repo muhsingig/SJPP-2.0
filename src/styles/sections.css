@@ -1979,7 +1979,8 @@ button.pass:focus-visible .pass-arrow {
   }
 
   .site-title {
-    font-size: 17px;
+    font-size: 18px;
+    letter-spacing: 0.1em;
   }
 
   .skills-section,
