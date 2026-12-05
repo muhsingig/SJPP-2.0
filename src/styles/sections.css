@@ -1919,23 +1919,43 @@ button.pass:focus-visible .pass-arrow {
 
 @media (max-width: 700px) {
   /*
-   * On a phone the words sit at the top and the illustration fills the lower
-   * half, faded in from above instead of from the left.
+   * On a phone the hero stacks: the words, then the illustration in whatever
+   * height is left. Pinned to the bottom half, it slid up under the tagline on
+   * screens where the words ran long (Safari's bars take a good share), and the
+   * tagline sat over her face. Starting it where the words end means nothing
+   * can overlap, and cropping from the foot keeps her face whatever is left.
+   * The fade is now only a sliver at the top, so it no longer dims her head.
    */
-  .hero-illustration {
-    width: 100%;
-    height: 54%;
-    object-position: 72% 100%;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%);
-            mask-image: linear-gradient(to bottom, transparent, #000 22%);
+  .hero {
+    display: flex;
+    flex-direction: column;
   }
 
   .hero-headlines {
-    top: clamp(4.6rem, 12vh, 6.5rem);
+    position: relative;
+    top: auto;
+    left: auto;
     transform: none;
-    left: 1rem;
-    right: 1rem;
+    flex: none;
+    margin: clamp(4.6rem, 12vh, 6.5rem) 1rem 0;
     padding-left: 1.5rem;
+  }
+
+  .hero-illustration {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    /* it comes first in the markup; on a phone it follows the words */
+    order: 1;
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    height: auto;
+    margin-top: 1rem;
+    object-position: 72% 6%;
+    /* only the first sliver fades, to soften the tree's cut top; her face sits well below it */
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9%);
+            mask-image: linear-gradient(to bottom, transparent, #000 9%);
   }
 
   /*
@@ -2370,11 +2390,14 @@ button.pass:focus-visible .pass-arrow {
  * Trimming the type is the right lever, since cropping further would have made
  * the photograph a headshot.
  */
-@media (max-width: 760px) and (max-height: 700px) {
+/* only where the hero stacks (700px and under): a little less room above the words */
+@media (max-width: 700px) and (max-height: 700px) {
   .hero-headlines {
-    top: 4.6rem;
+    margin-top: 4.6rem;
   }
+}
 
+@media (max-width: 760px) and (max-height: 700px) {
   .hero-heading-flow {
     font-size: clamp(27px, 7.6vw, 36px);
   }
