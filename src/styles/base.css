@@ -1,16 +1,16 @@
 /* ============================================================ design tokens */
 
 :root {
-  /* light ground, and type on soil */
-  --cream: #f5efc6;
-  /* dark ground, and all dark type */
-  --soil: #4a2e27;
-  /* accent: never under or over cream type */
-  --blue: #a5bcd6;
+  /* light ground, and type on soil: Milky Way */
+  --cream: #fff9f0;
+  /* a step deeper than the ground, for panels and cards: Meteor */
+  --meteor: #f7f2eb;
+  /* the ink: all dark type, icons and buttons: Galaxy */
+  --galaxy: #081f5c;
 
   --ui-radius: 4px;
   --font-display: 'General Sans', system-ui, sans-serif;
-  --font-logo: 'Bayon', 'General Sans', system-ui, sans-serif;
+  --font-logo: 'Archivo', 'General Sans', system-ui, sans-serif;
 }
 
 /* ==================================================================== reset */
@@ -28,8 +28,8 @@ body {
 }
 
 body {
-  background: var(--soil);
-  color: var(--cream);
+  background: var(--cream);
+  color: var(--galaxy);
   font-family: var(--font-display);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -61,8 +61,8 @@ a {
 }
 
 ::selection {
-  background: var(--blue);
-  color: var(--soil);
+  background: var(--galaxy);
+  color: var(--cream);
 }
 
 .weight-medium {
@@ -115,47 +115,37 @@ a {
   font-weight: 600;
 }
 
+/* The name alone, on one broad line: Archivo at its widest. */
 .site-title {
   display: flex;
-  flex-direction: row;
   align-items: center;
-  gap: 0.55rem;
   font-family: var(--font-logo);
-  font-size: 28px;
+  font-stretch: 125%;
+  font-weight: 600;
+  font-size: 23px;
   line-height: 1;
+  letter-spacing: 0.06em;
   color: var(--cream);
-  letter-spacing: 0.04em;
-  font-weight: 400;
+  white-space: nowrap;
 }
 
 .site-title-words {
   display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-}
-
-/* Books and shelf ride on currentColor, so the tone flip needs no second file. */
-.site-mark {
-  height: 1.85em;
-  width: auto;
-  flex: 0 0 auto;
-  fill: currentColor;
-}
-
-.site-mark-accent {
-  fill: var(--blue);
+  gap: 0.4em;
 }
 
 .site-title-btn {
   border: 0;
   background: transparent;
   padding: 0;
+  /* the same height as the Resume button and menu beside it, so all three centre */
+  min-height: 44px;
   text-align: left;
   cursor: pointer;
 }
 
 .site-title-btn:focus-visible {
-  outline: 2px solid rgba(245, 239, 198, 0.8);
+  outline: 2px solid rgba(255, 249, 240, 0.8);
   outline-offset: 4px;
 }
 
@@ -174,13 +164,13 @@ a {
  * blue and soil, so one opaque fill could never sit right on all three.
  */
 .site-nav.is-stuck {
-  background: rgba(74, 46, 39, 0.78);
+  background: rgba(8, 31, 92, 0.78);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
 
 .site-nav.is-stuck.on-light {
-  background: rgba(245, 239, 198, 0.8);
+  background: rgba(255, 249, 240, 0.8);
 }
 
 .nav-resume {
@@ -192,7 +182,7 @@ a {
   /* Solid pill that inverts with the ground: cream on the photograph and soil,
      soil on cream and blue, so it never melts into the section behind it. */
   background: var(--cream);
-  color: var(--soil);
+  color: var(--galaxy);
   padding: 0.6rem 1.05rem;
   border-radius: 4px;
   line-height: 1;
@@ -206,7 +196,7 @@ a {
   width: 3rem;
   height: 3rem;
   padding: 0.5rem 0.6rem;
-  border: 1px solid rgba(245, 239, 198, 0.85);
+  border: 1px solid rgba(255, 249, 240, 0.85);
   border-radius: 4px;
   background: transparent;
   color: var(--cream);
@@ -222,31 +212,22 @@ a {
 }
 
 .site-nav.on-light .site-title {
-  color: var(--soil);
+  color: var(--galaxy);
 }
 
 .site-nav.on-light .nav-resume {
-  background: var(--soil);
+  background: var(--galaxy);
   color: var(--cream);
 }
 
-/*
- * Blue would disappear against the cream and blue sections, so on light ground
- * the accent book drops to a lighter weight of the ink colour instead.
- */
-.site-nav.on-light .site-mark-accent {
-  fill: currentColor;
-  opacity: 0.55;
-}
-
 .site-nav.on-light .site-title-btn:focus-visible {
-  outline-color: rgba(74, 46, 39, 0.75);
+  outline-color: rgba(8, 31, 92, 0.75);
 }
 
 .site-nav.on-light .nav-hamburger {
-  color: var(--soil);
-  border-color: var(--soil);
-  background: rgba(74, 46, 39, 0.06);
+  color: var(--galaxy);
+  border-color: var(--galaxy);
+  background: rgba(8, 31, 92, 0.06);
 }
 
 /* ------------------------------------------------------------- nav menu */
@@ -254,7 +235,7 @@ a {
 .nav-menu-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(74, 46, 39, 0.46);
+  background: rgba(247, 242, 235, 0.7);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   z-index: 105;
@@ -266,7 +247,7 @@ a {
   right: clamp(1.25rem, 4vw, 2.5rem);
   width: min(560px, calc(100vw - 2.5rem));
   border-radius: 16px;
-  box-shadow: 0 24px 52px rgba(74, 46, 39, 0.42);
+  box-shadow: 0 24px 52px rgba(8, 31, 92, 0.42);
   background: transparent;
   overflow: hidden;
   transform-origin: right top;
@@ -311,10 +292,10 @@ a {
   background: var(--cream);
 }
 .nav-menu-prelayer-2 {
-  background: var(--blue);
+  background: var(--meteor);
 }
 .nav-menu-prelayer-3 {
-  background: var(--soil);
+  background: var(--cream);
 }
 
 .nav-menu-list {
@@ -323,7 +304,7 @@ a {
   display: grid;
   gap: var(--nav-menu-gap);
   padding: var(--nav-menu-pad);
-  background: var(--soil);
+  background: var(--meteor);
   counter-reset: nav-item 0;
 }
 
@@ -332,7 +313,7 @@ a {
   border: 0;
   border-radius: 10px;
   background: transparent;
-  color: var(--cream);
+  color: var(--galaxy);
   text-align: left;
   padding: var(--nav-item-pad-y) var(--nav-item-pad-x) var(--nav-item-pad-y) var(--nav-item-left-pad);
   font-family: var(--font-display);
@@ -350,7 +331,7 @@ a {
   left: var(--nav-marker-left);
   top: 50%;
   transform: translateY(-50%);
-  color: rgba(245, 239, 198, 0.86);
+  color: rgba(8, 31, 92, 0.6);
   font-family: var(--font-display);
   font-size: var(--nav-marker-size);
   font-weight: 500;
@@ -365,7 +346,7 @@ a {
   right: var(--nav-rule-inset);
   bottom: 0;
   height: 1px;
-  background: rgba(245, 239, 198, 0.16);
+  background: rgba(8, 31, 92, 0.12);
 }
 
 .nav-menu-item:last-child::after {
@@ -374,8 +355,8 @@ a {
 
 .nav-menu-item:hover,
 .nav-menu-item:focus-visible {
-  background: rgba(165, 188, 214, 0.16);
-  color: var(--blue);
+  background: rgba(8, 31, 92, 0.06);
+  color: var(--galaxy);
   outline: none;
 }
 
@@ -387,24 +368,28 @@ a {
   height: 100vh;
   height: var(--vvh, 100svh);
   overflow: hidden;
-  background: var(--soil);
+  background: var(--meteor);
+  color: var(--galaxy);
 }
 
 /*
- * The portrait stands on the hero's own brown at the right, flush to the edge:
- * the photograph cut her off at its right and bottom, so those cuts sit on the
- * screen's edges. Run a little past the foot to bring her closer. The width cap
- * keeps her clear of the headline on narrower screens.
+ * The illustration's ground is the hero's own Meteor, so it needs no frame: it
+ * sits to the right, held to the foot, and its left side fades into the page so
+ * the lake runs quietly under the end of the headline rather than behind it.
  */
-.hero-portrait {
+.hero-illustration {
   position: absolute;
   right: 0;
-  bottom: -12%;
+  bottom: 0;
   z-index: 1;
-  height: min(100%, 66vw);
-  width: auto;
+  width: min(60vw, 100vh);
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 100%;
   display: block;
   pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 34%);
+          mask-image: linear-gradient(to right, transparent, #000 34%);
 }
 
 .hero-headlines {
@@ -418,7 +403,7 @@ a {
 
 .hero-heading {
   font-family: var(--font-display);
-  color: var(--cream);
+  color: var(--galaxy);
   text-align: left;
   line-height: 1.1;
   font-weight: 500;
@@ -447,7 +432,7 @@ a {
   margin-top: clamp(2rem, 4vw, 3rem);
   font-family: var(--font-display);
   font-size: clamp(20px, 4.5vw, 36px);
-  color: var(--cream);
+  color: var(--galaxy);
   text-align: left;
   letter-spacing: 0.02em;
   opacity: 0.95;
@@ -517,7 +502,7 @@ a {
 .hero-swipe-arrow {
   width: 22px;
   height: 22px;
-  color: var(--cream);
+  color: var(--galaxy);
   animation: hero-swipe-bounce 2s ease-in-out infinite;
 }
 
@@ -535,7 +520,7 @@ a {
   font-family: var(--font-display);
   font-weight: 400;
   font-size: 13px;
-  color: rgba(245, 239, 198, 0.8);
+  color: rgba(8, 31, 92, 0.8);
   letter-spacing: 0.03em;
   white-space: nowrap;
 }
@@ -545,7 +530,7 @@ a {
 .profile-section {
   position: relative;
   background: var(--cream);
-  color: var(--soil);
+  color: var(--galaxy);
   /* Floor raised to 5.75rem so the greeting always clears the fixed nav. */
   padding: clamp(5.75rem, 9vh, 96px) 0 clamp(4rem, 12vh, 128px);
   font-family: var(--font-display);
@@ -680,20 +665,20 @@ a {
 
 .eb-glow-1 {
   box-shadow:
-    0 0 4px -1px var(--electric-border-color, #4a2e27),
-    inset 0 0 4px -1px var(--electric-border-color, #4a2e27);
+    0 0 4px -1px var(--electric-border-color, #081f5c),
+    inset 0 0 4px -1px var(--electric-border-color, #081f5c);
   opacity: 0.55;
 }
 
 .eb-glow-2 {
-  box-shadow: 0 0 18px -4px var(--electric-border-color, #4a2e27);
+  box-shadow: 0 0 18px -4px var(--electric-border-color, #081f5c);
   opacity: 0.35;
 }
 
 .eb-background-glow {
   background: radial-gradient(
     ellipse at center,
-    color-mix(in srgb, var(--electric-border-color, #4a2e27) 22%, transparent),
+    color-mix(in srgb, var(--electric-border-color, #081f5c) 22%, transparent),
     transparent 72%
   );
   filter: blur(14px);
@@ -741,7 +726,7 @@ a {
 .profile-journal-lines span {
   width: 1px;
   height: 100%;
-  background: linear-gradient(to bottom, rgba(74, 46, 39, 0.3), rgba(74, 46, 39, 0.2) 85%, transparent);
+  background: linear-gradient(to bottom, rgba(8, 31, 92, 0.3), rgba(8, 31, 92, 0.2) 85%, transparent);
 }
 
 .profile-phone-journal-lines {
@@ -765,7 +750,7 @@ a {
 
 .profile-divider-segment {
   height: 1px;
-  background: rgba(74, 46, 39, 0.35);
+  background: rgba(8, 31, 92, 0.35);
 }
 
 .profile-divider-gap {

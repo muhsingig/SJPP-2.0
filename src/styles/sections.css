@@ -3,7 +3,7 @@
 .work-section {
   position: relative;
   background: var(--cream);
-  color: var(--soil);
+  color: var(--galaxy);
   padding: 96px clamp(24px, 15vw, 224px) 104px;
   font-family: var(--font-display);
   overflow: hidden;
@@ -64,14 +64,14 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--soil);
+  color: var(--galaxy);
   font-family: var(--font-display);
   text-align: left;
   cursor: pointer;
 }
 
 .work-brand:focus-visible {
-  outline: 2px solid var(--soil);
+  outline: 2px solid var(--galaxy);
   outline-offset: 6px;
   border-radius: 24px;
 }
@@ -101,17 +101,17 @@
   flex-direction: column;
   align-items: flex-start;
   padding: clamp(1.4rem, 2.2vw, 2rem);
-  border: 1px solid rgba(74, 46, 39, 0.1);
+  border: 1px solid rgba(8, 31, 92, 0.1);
   border-radius: 24px;
-  background: #fbf8e6;
+  background: var(--meteor);
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .work-brand:hover .work-brand-body,
 .work-brand:focus-visible .work-brand-body {
   transform: translateY(-4px);
-  border-color: rgba(74, 46, 39, 0.18);
-  box-shadow: 0 22px 40px -24px rgba(74, 46, 39, 0.45);
+  border-color: rgba(8, 31, 92, 0.18);
+  box-shadow: 0 22px 40px -24px rgba(8, 31, 92, 0.45);
 }
 
 .work-brand-field {
@@ -145,7 +145,7 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: var(--soil);
+  background: var(--galaxy);
   color: var(--cream);
   display: grid;
   place-items: center;
@@ -173,13 +173,14 @@
   border: 0;
   border-radius: 14px;
   background: var(--cream);
-  color: var(--soil);
+  color: var(--galaxy);
   font-family: var(--font-display);
   overflow: hidden;
+  box-shadow: 0 30px 80px -30px rgba(8, 31, 92, 0.35);
 }
 
 .work-story::backdrop {
-  background: rgba(74, 46, 39, 0.72);
+  background: rgba(247, 242, 235, 0.82);
   backdrop-filter: blur(3px);
 }
 
@@ -195,7 +196,7 @@
   gap: 6px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--soil);
+  background: var(--meteor);
   scrollbar-width: thin;
 }
 
@@ -292,7 +293,7 @@
   border: 0;
   border-radius: 50%;
   background: var(--cream);
-  color: var(--soil);
+  color: var(--galaxy);
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -361,60 +362,17 @@
 
 /* =================================================================== skills */
 
-/*
- * Dark, so the strands behind it can actually glow. The shader is additive, so
- * on the paper this section used to be it could only tint the background: the
- * filaments went milky and the glow could not exist at all.
- */
+/* A Meteor band: one of the site's two grounds, set against the Milky Way either side. */
 .skills-section {
   position: relative;
   isolation: isolate;
-  background: var(--soil);
-  color: var(--cream);
+  background: var(--meteor);
+  color: var(--galaxy);
   padding: 96px 12vw 112px;
   font-family: var(--font-display);
   overflow: hidden;
 }
 
-.strands-canvas {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  pointer-events: none;
-  /*
-   * Softened, because sharp filaments crossing a letterform read as damage to
-   * the glyph. Blurred they become moving light instead of lines.
-   */
-  filter: blur(2px);
-  opacity: 0.75;
-}
-
-/*
- * A scrim between the strands and the words. Without it the filaments run at
- * full strength straight through the copy and the text has to compete with a
- * moving highlight. Three stops rather than a flat fill: heaviest through the
- * middle where the cards sit, lighter top and bottom so the strands still show
- * at the edges of the section.
- */
-.skills-section::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    rgba(74, 46, 39, 0.5),
-    rgba(74, 46, 39, 0.78) 38%,
-    rgba(74, 46, 39, 0.78) 72%,
-    rgba(74, 46, 39, 0.5)
-  );
-}
-
-/* Above both the canvas and the scrim. */
 .skills-inner {
   position: relative;
   z-index: 2;
@@ -479,7 +437,7 @@
   align-items: center;
   justify-content: center;
   margin-bottom: 0.4rem;
-  color: var(--blue);
+  color: var(--galaxy);
 }
 
 .skill-icon svg {
@@ -503,15 +461,14 @@
   font-size: clamp(14px, 1.05vw, 16px);
   font-weight: 300;
   line-height: 1.5;
-  /* Paper at 0.8 on near-black is thinner than navy at 0.8 on paper was. */
-  opacity: 1; /* full white: it sits over moving strands on plum */
+  opacity: 0.88;
 }
 
 /* =============================================================== experience */
 
 .clients-section {
   background: var(--cream);
-  color: var(--soil);
+  color: var(--galaxy);
   padding: 112px 10vw;
   font-family: var(--font-display);
 }
@@ -567,8 +524,8 @@
 }
 
 .clients-card {
-  background: var(--blue);
-  color: var(--soil);
+  background: var(--meteor);
+  color: var(--galaxy);
   border-radius: 18px;
   padding: clamp(2rem, 4vw, 2.75rem);
   /* Reference cards run ~13.7vw tall with the number and label bottom-weighted. */
@@ -612,10 +569,10 @@
   transform: translate(-50%, -50%);
   background: radial-gradient(
     circle,
-    rgba(74, 46, 39, 0.22) 0%,
-    rgba(74, 46, 39, 0.14) 15%,
-    rgba(74, 46, 39, 0.08) 25%,
-    rgba(74, 46, 39, 0.04) 40%,
+    rgba(8, 31, 92, 0.22) 0%,
+    rgba(8, 31, 92, 0.14) 15%,
+    rgba(8, 31, 92, 0.08) 25%,
+    rgba(8, 31, 92, 0.04) 40%,
     transparent 70%
   );
 }
@@ -636,7 +593,7 @@
    */
   filter: drop-shadow(
     0 0 calc(var(--glow-intensity) * 22px)
-    rgba(74, 46, 39, calc(var(--glow-intensity) * 0.5))
+    rgba(8, 31, 92, calc(var(--glow-intensity) * 0.5))
   );
   transition: filter 0.25s ease;
 }
@@ -653,8 +610,8 @@
   padding: 2.5px;
   background: radial-gradient(
     var(--glow-radius) circle at var(--glow-x) var(--glow-y),
-    rgba(74, 46, 39, 1) 0%,
-    rgba(74, 46, 39, 0.5) 35%,
+    rgba(8, 31, 92, 1) 0%,
+    rgba(8, 31, 92, 0.5) 35%,
     transparent 70%
   );
   -webkit-mask:
@@ -684,8 +641,8 @@
  * light sections don't run together.
  */
 .recs-section {
-  background: var(--blue);
-  color: var(--soil);
+  background: var(--meteor);
+  color: var(--galaxy);
   padding: 112px 10vw;
   font-family: var(--font-display);
 }
@@ -761,10 +718,10 @@
   display: grid;
   place-items: center;
   padding: 0;
-  border: 1px solid rgba(74, 46, 39, 0.45);
+  border: 1px solid rgba(8, 31, 92, 0.45);
   border-radius: 50%;
   background: transparent;
-  color: var(--soil);
+  color: var(--galaxy);
   cursor: pointer;
   transition: background-color 0.22s ease, opacity 0.22s ease, border-color 0.22s ease;
 }
@@ -775,8 +732,8 @@
 }
 
 .recs-arrow:hover:not(:disabled) {
-  background: rgba(74, 46, 39, 0.1);
-  border-color: rgba(74, 46, 39, 0.8);
+  background: rgba(8, 31, 92, 0.1);
+  border-color: rgba(8, 31, 92, 0.8);
 }
 
 /* Kept in place rather than hidden, so the row does not shift at the ends. */
@@ -812,7 +769,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--soil);
+  background: var(--galaxy);
   opacity: 0.4;
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
@@ -827,8 +784,8 @@
   padding: clamp(1.75rem, 3vw, 2.4rem);
   border-radius: 16px;
   /* cream laid over the blue band: soil type on it runs near 9:1 */
-  background: rgba(245, 239, 198, 0.62);
-  box-shadow: inset 0 0 0 1px rgba(74, 46, 39, 0.14);
+  background: var(--cream);
+  box-shadow: inset 0 0 0 1px rgba(8, 31, 92, 0.14);
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -851,7 +808,7 @@
 
 .rec-quote::before {
   content: '\201C';
-  color: var(--soil);
+  color: var(--galaxy);
   font-size: 2.4em;
   line-height: 0;
   vertical-align: -0.32em;
@@ -877,7 +834,7 @@
 
 .rec-quote-multi p:first-child::before {
   content: '\201C';
-  color: var(--soil);
+  color: var(--galaxy);
   font-size: 2.4em;
   line-height: 0;
   vertical-align: -0.32em;
@@ -891,7 +848,7 @@
   gap: 0.8rem;
   margin-top: auto;
   padding-top: 1.1rem;
-  border-top: 1px solid rgba(74, 46, 39, 0.25);
+  border-top: 1px solid rgba(8, 31, 92, 0.25);
 }
 
 .rec-by-text {
@@ -913,13 +870,13 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  box-shadow: 0 0 0 3px rgba(74, 46, 39, 0.18);
+  box-shadow: 0 0 0 3px rgba(8, 31, 92, 0.18);
 }
 
 .rec-name {
   font-size: 15px;
   font-weight: 500;
-  color: var(--soil);
+  color: var(--galaxy);
 }
 
 .rec-role {
@@ -941,20 +898,20 @@
   display: inline-block;
   font-size: 15px;
   letter-spacing: 0.02em;
-  color: var(--soil);
+  color: var(--galaxy);
   text-decoration: none;
-  border-bottom: 1px solid rgba(74, 46, 39, 0.5);
+  border-bottom: 1px solid rgba(8, 31, 92, 0.5);
   padding-bottom: 2px;
   transition: border-color 0.25s ease;
 }
 
 .recs-link:hover {
-  border-bottom-color: var(--soil);
+  border-bottom-color: var(--galaxy);
 }
 
 .art-section {
   background: var(--cream);
-  color: var(--soil);
+  color: var(--galaxy);
   padding: 112px clamp(24px, 4.5vw, 64px) 128px;
   font-family: var(--font-display);
   --art-edge: clamp(0px, 1vw, 12px);
@@ -1018,7 +975,7 @@
   width: 100%;
   height: 100%;
   border-radius: 12px;
-  box-shadow: 0 12px 36px -18px rgba(74, 46, 39, 0.25);
+  box-shadow: 0 12px 36px -18px rgba(8, 31, 92, 0.25);
   background-size: cover;
   background-position: center;
   overflow: hidden;
@@ -1043,16 +1000,16 @@
   background-size: cover;
   background-position: center;
   color: var(--cream);
-  box-shadow: 0 12px 36px -18px rgba(74, 46, 39, 0.35);
+  box-shadow: 0 12px 36px -18px rgba(8, 31, 92, 0.35);
 }
 
 .art-item-img.has-thumb .art-item-text-content {
   background: linear-gradient(
     to bottom,
-    rgba(74, 46, 39, 0.62) 0%,
-    rgba(74, 46, 39, 0.28) 38%,
-    rgba(74, 46, 39, 0.34) 72%,
-    rgba(74, 46, 39, 0.68) 100%
+    rgba(8, 31, 92, 0.62) 0%,
+    rgba(8, 31, 92, 0.28) 38%,
+    rgba(8, 31, 92, 0.34) 72%,
+    rgba(8, 31, 92, 0.68) 100%
   );
 }
 
@@ -1076,26 +1033,26 @@
 }
 
 .art-item[data-theme='navy'] .art-item-img {
-  background: var(--soil);
-  color: var(--cream);
+  background: var(--meteor);
+  color: var(--galaxy);
 }
 .art-item[data-theme='stone'] .art-item-img {
-  background: var(--blue);
-  color: var(--soil);
+  background: var(--meteor);
+  color: var(--galaxy);
 }
 .art-item[data-theme='pale'] .art-item-img {
-  background: var(--soil);
-  color: var(--cream);
+  background: var(--meteor);
+  color: var(--galaxy);
 }
 .art-item[data-theme='paper'] .art-item-img {
-  background: var(--blue);
-  color: var(--soil);
-  box-shadow: inset 0 0 0 1px rgba(74, 46, 39, 0.22), 0 12px 36px -18px rgba(74, 46, 39, 0.2);
+  background: var(--meteor);
+  color: var(--galaxy);
+  box-shadow: inset 0 0 0 1px rgba(8, 31, 92, 0.22), 0 12px 36px -18px rgba(8, 31, 92, 0.2);
 }
 
 .art-item-cta .art-item-img {
-  background: var(--soil);
-  color: var(--cream);
+  background: var(--meteor);
+  color: var(--galaxy);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1109,8 +1066,8 @@
 
 .travel-section {
   position: relative;
-  background: var(--soil);
-  color: var(--cream);
+  background: var(--meteor);
+  color: var(--galaxy);
   padding: 104px 8vw 128px;
   font-family: var(--font-display);
   /*
@@ -1174,14 +1131,14 @@
   padding: 1.15rem 1.15rem 0;
   border: 0;
   border-radius: 10px;
-  background: var(--pass-bg);
-  color: var(--pass-ink);
+  background: var(--cream);
+  color: var(--galaxy);
   font-family: var(--font-display);
   text-align: left;
   overflow: hidden;
   container-type: inline-size;
   transition: transform 0.28s ease, box-shadow 0.28s ease;
-  box-shadow: 0 10px 26px -18px rgba(74, 46, 39, 0.7);
+  box-shadow: inset 0 0 0 1px rgba(8, 31, 92, 0.1), 0 10px 26px -20px rgba(8, 31, 92, 0.4);
 }
 
 /*
@@ -1197,50 +1154,34 @@
  * both red, so Hong Kong runs red-on-white the way its bauhinia does.
  */
 .pass[data-country='it'] {
-  --pass-bg: #006330;
-  --pass-ink: #ffffff;
   --flag-bar: linear-gradient(90deg, #008c45 0 33.3%, #f4f5f0 33.3% 66.6%, #cd212a 66.6%);
 }
 
 .pass[data-country='kr'] {
-  --pass-bg: #f2f2ef;
-  --pass-ink: #a81f28;
   --flag-bar: linear-gradient(90deg, #cd2e3a 0 33.3%, #0047a0 33.3% 66.6%, #111111 66.6%);
 }
 
 .pass[data-country='us'] {
-  --pass-bg: #0a3161;
-  --pass-ink: #ffffff;
   --flag-bar: linear-gradient(90deg, #b31942 0 33.3%, #f4f5f0 33.3% 66.6%, #0a3161 66.6%);
 }
 
 .pass[data-country='cn'] {
-  --pass-bg: #9e0f14;
-  --pass-ink: #ffde00;
   --flag-bar: linear-gradient(90deg, #ee1c25 0 60%, #ffde00 60%);
 }
 
 .pass[data-country='hk'] {
-  --pass-bg: #faf3f1;
-  --pass-ink: #b0180e;
   --flag-bar: linear-gradient(90deg, #de2910 0 70%, #f4f5f0 70%);
 }
 
 .pass[data-country='mo'] {
-  --pass-bg: #00614b;
-  --pass-ink: #ffffff;
   --flag-bar: linear-gradient(90deg, #00785e 0 60%, #f4f5f0 60% 82%, #ffd700 82%);
 }
 
 .pass[data-country='gb'] {
-  --pass-bg: #012169;
-  --pass-ink: #ffffff;
   --flag-bar: linear-gradient(90deg, #c8102e 0 33.3%, #f4f5f0 33.3% 66.6%, #012169 66.6%);
 }
 
 .pass[data-country='ae'] {
-  --pass-bg: #1c1c1a;
-  --pass-ink: #ffffff;
   --flag-bar: linear-gradient(90deg, #ce1126 0 25%, #00732f 25% 50%, #f4f5f0 50% 75%, #111111 75%);
 }
 
@@ -1255,21 +1196,6 @@
   background: var(--flag-bar, none);
 }
 
-/*
- * The dark fills sit close to the section's own navy, so the ticket
- * silhouette needs drawing. A dropped shadow does nothing here, being dark on
- * dark; a pale hairline is what cuts the card out of the ground. The navy is
- * the worst of them: it lands at 1.0:1 against navy, an exact luminance match.
- */
-.pass[data-country='it'],
-.pass[data-country='gb'],
-.pass[data-country='us'],
-.pass[data-country='cn'],
-.pass[data-country='mo'],
-.pass[data-country='ae'] {
-  box-shadow: inset 0 0 0 1px rgba(245, 239, 198, 0.22), 0 10px 26px -18px rgba(74, 46, 39, 0.7);
-}
-
 button.pass {
   cursor: pointer;
 }
@@ -1277,7 +1203,7 @@ button.pass {
 button.pass:hover,
 button.pass:focus-visible {
   transform: translateY(-3px);
-  box-shadow: inset 0 0 0 1px rgba(245, 239, 198, 0.32), 0 18px 34px -18px rgba(74, 46, 39, 0.85);
+  box-shadow: inset 0 0 0 1px rgba(8, 31, 92, 0.16), 0 18px 34px -20px rgba(8, 31, 92, 0.5);
 }
 
 /*
@@ -1403,7 +1329,7 @@ button.pass:focus-visible .pass-arrow {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: var(--soil);
+  background: var(--meteor);
 }
 
 .pass-stub::before {
@@ -1427,15 +1353,15 @@ button.pass:focus-visible .pass-arrow {
   margin-top: clamp(1.5rem, 3vw, 2.25rem);
   font-size: 15px;
   letter-spacing: 0.02em;
-  color: var(--cream);
+  color: var(--galaxy);
   text-decoration: none;
-  border-bottom: 1px solid rgba(245, 239, 198, 0.5);
+  border-bottom: 1px solid rgba(8, 31, 92, 0.4);
   padding-bottom: 2px;
   transition: border-color 0.25s ease;
 }
 
 .travel-link:hover {
-  border-color: var(--cream);
+  border-color: var(--galaxy);
 }
 
 
@@ -1448,12 +1374,13 @@ button.pass:focus-visible .pass-arrow {
   border: 0;
   border-radius: 14px;
   background: var(--cream);
-  color: var(--soil);
+  color: var(--galaxy);
   overflow: hidden;
+  box-shadow: 0 30px 80px -30px rgba(8, 31, 92, 0.35);
 }
 
 .travel-story::backdrop {
-  background: rgba(74, 46, 39, 0.72);
+  background: rgba(247, 242, 235, 0.82);
   backdrop-filter: blur(3px);
 }
 
@@ -1474,7 +1401,7 @@ button.pass:focus-visible .pass-arrow {
   gap: 6px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--soil);
+  background: var(--meteor);
   scrollbar-width: thin;
 }
 
@@ -1531,7 +1458,7 @@ button.pass:focus-visible .pass-arrow {
 .travel-story-body {
   margin-top: 0.35rem;
   padding-top: 1.1rem;
-  border-top: 1px solid rgba(74, 46, 39, 0.22);
+  border-top: 1px solid rgba(8, 31, 92, 0.22);
   min-height: 8rem;
   font-size: clamp(15px, 1.15vw, 17px);
   font-weight: 400;
@@ -1553,8 +1480,8 @@ button.pass:focus-visible .pass-arrow {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: rgba(245, 239, 198, 0.9);
-  color: var(--soil);
+  background: rgba(255, 249, 240, 0.9);
+  color: var(--galaxy);
   cursor: pointer;
 }
 
@@ -1588,27 +1515,16 @@ button.pass:focus-visible .pass-arrow {
 /* ================================================================== contact */
 
 .contact-section {
-  /* position/isolation/overflow only, so the wave canvas can sit behind. The
-     stone and navy scheme is unchanged. */
   position: relative;
   isolation: isolate;
   background: var(--cream);
-  color: var(--soil);
+  color: var(--galaxy);
   padding: 112px 9vw;
   font-family: var(--font-display);
   /* clip, not hidden: hidden would make this the scroll box and stop the
      intro column from sticking. */
   overflow: clip;
   --contact-control-size: 46px;
-}
-
-.waves-canvas {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
 }
 
 .contact-inner {
@@ -1686,7 +1602,7 @@ button.pass:focus-visible .pass-arrow {
   border-radius: var(--ui-radius);
   border: 0;
   background: transparent;
-  color: var(--soil);
+  color: var(--galaxy);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1710,7 +1626,7 @@ button.pass:focus-visible .pass-arrow {
   height: var(--contact-control-size);
   border-radius: var(--ui-radius);
   border: 0;
-  background: var(--soil);
+  background: var(--galaxy);
   color: var(--cream);
   display: inline-flex;
   align-items: center;
@@ -1784,10 +1700,10 @@ button.pass:focus-visible .pass-arrow {
 .contact-field input,
 .contact-field textarea {
   width: 100%;
-  border: 1px solid rgba(74, 46, 39, 0.4);
+  border: 1px solid rgba(8, 31, 92, 0.4);
   border-radius: var(--ui-radius);
-  background: rgba(255, 252, 235, 0.55);
-  color: var(--soil);
+  background: rgba(255, 249, 240, 0.6);
+  color: var(--galaxy);
   font-family: var(--font-display);
   font-size: 16px;
   line-height: 1.4;
@@ -1808,19 +1724,19 @@ button.pass:focus-visible .pass-arrow {
 
 .contact-field input:hover,
 .contact-field textarea:hover {
-  border-color: rgba(74, 46, 39, 0.6);
+  border-color: rgba(8, 31, 92, 0.6);
 }
 
 .contact-field input:focus-visible,
 .contact-field textarea:focus-visible {
-  border-color: var(--soil);
-  background: rgba(255, 252, 235, 0.85);
-  box-shadow: 0 0 0 3px rgba(74, 46, 39, 0.12);
+  border-color: var(--galaxy);
+  background: rgba(255, 249, 240, 0.9);
+  box-shadow: 0 0 0 3px rgba(8, 31, 92, 0.12);
 }
 
 .contact-field-error {
   font-size: 14px;
-  color: var(--soil);
+  color: var(--galaxy);
   font-weight: 500;
   line-height: 1.2;
 }
@@ -1831,7 +1747,7 @@ button.pass:focus-visible .pass-arrow {
 
 .contact-field.is-invalid input,
 .contact-field.is-invalid textarea {
-  border-color: var(--soil);
+  border-color: var(--galaxy);
   border-width: 1.5px;
 }
 
@@ -1846,16 +1762,16 @@ button.pass:focus-visible .pass-arrow {
 
 .contact-form-message.is-error {
   display: block;
-  color: var(--soil);
-  border-color: var(--soil);
-  background: rgba(245, 239, 198, 0.72);
+  color: var(--galaxy);
+  border-color: var(--galaxy);
+  background: rgba(255, 249, 240, 0.72);
 }
 
 .contact-form-message.is-success {
   display: block;
   color: var(--cream);
-  border-color: var(--soil);
-  background: var(--soil);
+  border-color: var(--galaxy);
+  background: var(--galaxy);
 }
 
 .contact-submit-btn {
@@ -1873,8 +1789,8 @@ button.pass:focus-visible .pass-arrow {
 /* ===================================================================== meta */
 
 .meta-section {
-  background: var(--soil);
-  color: var(--cream);
+  background: var(--meteor);
+  color: var(--galaxy);
   font-family: var(--font-display);
   padding: clamp(3.5rem, 7vw, 5.2rem) clamp(3.5rem, 9vw, 10rem) clamp(4rem, 8vw, 5.7rem);
 }
@@ -1891,7 +1807,7 @@ button.pass:focus-visible .pass-arrow {
   display: block;
   width: 82.4px;
   height: 0.8px;
-  background: rgba(245, 239, 198, 0.92);
+  background: rgba(8, 31, 92, 0.35);
   margin-bottom: 1.5rem;
 }
 
@@ -2002,10 +1918,16 @@ button.pass:focus-visible .pass-arrow {
 }
 
 @media (max-width: 700px) {
-  /* On a phone the words sit at the top and she stands beneath them. */
-  .hero-portrait {
-    bottom: 0;
-    height: 50%;
+  /*
+   * On a phone the words sit at the top and the illustration fills the lower
+   * half, faded in from above instead of from the left.
+   */
+  .hero-illustration {
+    width: 100%;
+    height: 54%;
+    object-position: 72% 100%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%);
+            mask-image: linear-gradient(to bottom, transparent, #000 22%);
   }
 
   .hero-headlines {
@@ -2057,7 +1979,7 @@ button.pass:focus-visible .pass-arrow {
   }
 
   .site-title {
-    font-size: 22px;
+    font-size: 17px;
   }
 
   .skills-section,

@@ -8,46 +8,34 @@
       name="description"
       content="Sanika Joshi builds brands through strategy and storytelling, across social media, LinkedIn personal branding, long-form writing and client servicing."
     />
-    <meta name="theme-color" content="#4a2e27" />
+    <meta name="theme-color" content="#fff9f0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Sanika Joshi | Content, Social Media &amp; Brand Strategy" />
     <meta
       property="og:description"
-      content="Connecting strategy, social media, personal branding, and long-form storytelling to build stronger brands."
+      content="From brand positioning and social media strategy to personal branding and long-form content, working at the intersection of ideas, communication and brand building."
     />
     <meta property="og:image" content="/og-image.jpg" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://api.fontshare.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Bayon&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&display=swap" rel="stylesheet" />
     <link
       href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600,700&display=swap"
       rel="stylesheet"
     />
 
     <!-- crossorigin matches three.js TextureLoader, which requests anonymously -->
-    <link rel="preload" as="image" href="/sanika-hero.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/sanika-illustration.webp" fetchpriority="high" />
   </head>
 
   <body>
     <!-- ==================================================================== nav -->
     <nav class="site-nav">
       <button class="site-title site-title-btn" type="button" data-scroll-top aria-label="Back to top">
-        <!--
-          Bare shapes, no background tile: the books and shelf inherit the nav's
-          colour so .site-nav.on-light flips the whole mark to navy for free.
-          The favicon is the only place this sits on a solid tile.
-        -->
-        <!-- viewBox is cropped to the artwork so the mark optically matches the name block -->
-        <svg class="site-mark" viewBox="10 11 52 44" aria-hidden="true" focusable="false">
-          <rect x="17" y="16" width="11" height="34" />
-          <rect class="site-mark-accent" x="30" y="12" width="11" height="38" />
-          <g transform="rotate(14 54 50)"><rect x="43" y="20" width="11" height="30" /></g>
-          <rect x="11" y="50" width="43" height="4" />
-        </svg>
         <span class="site-title-words">
           <span class="site-title-line">SANIKA</span>
           <span class="site-title-line">JOSHI</span>
@@ -86,14 +74,14 @@
 
     <main class="snap-stack is-js-snapping">
       <!-- ================================================================= hero -->
-      <section id="hero" class="hero snap-section">
-        <!-- Her alone, background removed, standing on the page's own brown. -->
+      <section id="hero" class="hero snap-section" data-nav-tone="dark">
+        <!-- An illustration of Sanika by Lake Como; its ground is the hero's own Meteor. -->
         <img
-          class="hero-portrait"
-          src="/sanika-hero.webp"
-          alt="Sanika Joshi"
-          width="752"
-          height="1132"
+          class="hero-illustration"
+          src="/sanika-illustration.webp"
+          alt="An illustration of Sanika Joshi hugging a tree on a lakeside promenade, mountains behind"
+          width="1214"
+          height="1295"
           fetchpriority="high"
           decoding="async"
         />
@@ -101,16 +89,17 @@
         <div class="hero-headlines">
           <!-- One sentence that wraps on its measure, so it holds at every width. -->
           <h1 class="hero-heading hero-heading-flow">
-            Building brands through <span class="resilient-word">strategy, storytelling,</span>
-            and the spaces in between.
+            Building meaningful brands through <span class="resilient-word">strategy, storytelling</span>
+            and thoughtful communication.
           </h1>
           <!--
             One sentence, so it wraps rather than breaking on fixed lines. The
             emphasis marks the disciplines being offered.
           -->
           <p class="hero-tagline hero-tagline-flow">
-            Connecting <span class="tagline-em">strategy, social media, personal branding</span>,
-            and <span class="tagline-em">long-form storytelling</span> to build stronger brands.
+            From brand positioning and social media strategy to personal branding and long-form
+            content, I work at the intersection of
+            <span class="tagline-em">ideas, communication and brand building</span>.
           </p>
         </div>
 
@@ -321,8 +310,7 @@
       </section>
 
       <!-- =============================================================== skills -->
-      <!-- No data-nav-tone: this section is dark now, so the nav keeps its paper treatment. -->
-      <section id="skills" class="skills-section">
+      <section id="skills" class="skills-section" data-nav-tone="dark">
         <div class="skills-inner">
           <h2 class="skills-title">What I do</h2>
           <div class="skills-grid">
@@ -409,7 +397,6 @@
         Excerpts from Sanika's received LinkedIn recommendations, quoted verbatim.
         Ordered newest first.
       -->
-      <!-- No data-nav-tone: this band is navy, so the nav stays in its light treatment. -->
       <section id="recommendations" class="recs-section" data-nav-tone="dark">
         <div class="recs-inner">
           <h2 class="recs-title">What they said</h2>
@@ -428,8 +415,8 @@
                 <svg class="rec-avatar" viewBox="0 0 64 64" role="img" aria-hidden="true" focusable="false">
                   <defs><clipPath id="recAv1"><circle cx="32" cy="32" r="32"/></clipPath></defs>
                   <g clip-path="url(#recAv1)">
-                    <rect width="64" height="64" fill="#f5efc6"/>
-                    <ellipse cx="32" cy="67" rx="21" ry="17" fill="#4a2e27"/>
+                    <rect width="64" height="64" fill="#fff9f0"/>
+                    <ellipse cx="32" cy="67" rx="21" ry="17" fill="#081F5C"/>
                     <rect x="28.5" y="37" width="7" height="10" rx="3" fill="#E3AC83"/>
                     <circle cx="32" cy="28" r="12.5" fill="#E3AC83"/>
                     <path d="M32 14.5a12.5 12.5 0 0 0-12.5 12.5v17h4.5V27.5a8 8 0 0 1 16 0v16.5h4.5V27A12.5 12.5 0 0 0 32 14.5z" fill="#2E1F1A"/>
@@ -454,8 +441,8 @@
                 <svg class="rec-avatar" viewBox="0 0 64 64" role="img" aria-hidden="true" focusable="false">
                   <defs><clipPath id="recAv2"><circle cx="32" cy="32" r="32"/></clipPath></defs>
                   <g clip-path="url(#recAv2)">
-                    <rect width="64" height="64" fill="#f5efc6"/>
-                    <ellipse cx="32" cy="67" rx="21" ry="17" fill="#4a2e27"/>
+                    <rect width="64" height="64" fill="#fff9f0"/>
+                    <ellipse cx="32" cy="67" rx="21" ry="17" fill="#081F5C"/>
                     <rect x="28.5" y="37" width="7" height="10" rx="3" fill="#F1CDAA"/>
                     <circle cx="32" cy="28" r="12.5" fill="#F1CDAA"/>
                     <path d="M32 14.5A12.5 12.5 0 0 0 19.5 27v5.5H24V27.5a8 8 0 0 1 16 0v5H44.5V27A12.5 12.5 0 0 0 32 14.5z" fill="#5A3E2E"/>
@@ -485,8 +472,8 @@
                 <svg class="rec-avatar" viewBox="0 0 64 64" role="img" aria-hidden="true" focusable="false">
                   <defs><clipPath id="recAv3"><circle cx="32" cy="32" r="32"/></clipPath></defs>
                   <g clip-path="url(#recAv3)">
-                    <rect width="64" height="64" fill="#f5efc6"/>
-                    <ellipse cx="32" cy="67" rx="21" ry="17" fill="#4a2e27"/>
+                    <rect width="64" height="64" fill="#fff9f0"/>
+                    <ellipse cx="32" cy="67" rx="21" ry="17" fill="#081F5C"/>
                     <rect x="28.5" y="37" width="7" height="10" rx="3" fill="#C0865C"/>
                     <circle cx="32" cy="28" r="12.5" fill="#C0865C"/>
                     <circle cx="32" cy="12.5" r="4.6" fill="#241611"/>
@@ -519,8 +506,8 @@
                 <svg class="rec-avatar" viewBox="0 0 64 64" role="img" aria-hidden="true" focusable="false">
                   <defs><clipPath id="recAv4"><circle cx="32" cy="32" r="32"/></clipPath></defs>
                   <g clip-path="url(#recAv4)">
-                    <rect width="64" height="64" fill="#f5efc6"/>
-                    <ellipse cx="32" cy="67" rx="21" ry="17" fill="#4a2e27"/>
+                    <rect width="64" height="64" fill="#fff9f0"/>
+                    <ellipse cx="32" cy="67" rx="21" ry="17" fill="#081F5C"/>
                     <rect x="28.5" y="37" width="7" height="10" rx="3" fill="#D89B6E"/>
                     <circle cx="32" cy="28" r="12.5" fill="#D89B6E"/>
                     <path d="M32 14.5A12.5 12.5 0 0 0 19.5 27v6.5c0-4 2-6.5 5-7.5 3.5-1.2 11.5-1.2 15 0 3 1 5 3.5 5 7.5V27A12.5 12.5 0 0 0 32 14.5z" fill="#33221A"/>
@@ -589,7 +576,7 @@
       </section>
 
       <!-- =============================================================== travel -->
-      <section id="travel" class="travel-section">
+      <section id="travel" class="travel-section" data-nav-tone="dark">
         <div class="travel-inner">
           <div class="travel-top">
             <h2 class="travel-title">
@@ -1100,7 +1087,7 @@ Brighton was a wonderful day out, but the Seven Sisters gave me something much m
       </section>
 
       <!-- ================================================================= meta -->
-      <section id="meta" class="meta-section">
+      <section id="meta" class="meta-section" data-nav-tone="dark">
         <div class="meta-inner">
           <div class="meta-item">
             <span class="meta-line" aria-hidden="true"></span>
