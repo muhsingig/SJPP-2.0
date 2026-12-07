@@ -607,8 +607,8 @@ a {
 
 .profile-image {
   width: 100%;
-  /* Sanika's source photo is square; the reference frame is portrait, so crop
-     to 4:5 here rather than re-cutting the asset. */
+  /* The source photo is already cut to 4:5; the crop here only guards
+     against a future photo of another shape. */
   aspect-ratio: 4 / 5;
   object-fit: cover;
   height: auto;
