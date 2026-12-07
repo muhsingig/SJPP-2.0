@@ -398,29 +398,14 @@
 }
 
 /*
- * Six columns so five cards can fill two complete rows: three cards spanning two
- * each, then two spanning three each. A plain three-column grid left the second
- * row 35% empty, because five items never divide into it.
+ * Three even columns, so the second row's two cards sit exactly under the first
+ * two of the top row: every icon, title and paragraph shares a column edge.
  */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 5vw, 4rem);
   align-items: start;
-}
-
-.skill-card {
-  grid-column: span 2;
-}
-
-/*
- * Only when there are exactly five. nth-child(4):nth-last-child(2) can only
- * match the fourth of five, so adding a sixth card drops this rule and the grid
- * falls back to three even columns per row on its own.
- */
-.skill-card:nth-child(4):nth-last-child(2),
-.skill-card:nth-child(5):nth-last-child(1) {
-  grid-column: span 3;
 }
 
 .skill-card {
@@ -448,6 +433,9 @@
   stroke-width: 1.1;
   stroke-linecap: round;
   stroke-linejoin: round;
+  /* The drawings start about a tenth of the way into their 24-unit box; pull
+     them back so their left edge meets the title's. */
+  transform: translateX(-10%);
 }
 
 .skill-title {
